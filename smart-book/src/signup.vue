@@ -1,8 +1,11 @@
 <template>
-  <div class="signup-page">
+  <div class="signup-page auth-bg">
     <div class="card">
+      <div class="logo-area">
+      <h1>SmartBook</h1>
+      </div>
       <h2>إنشاء حساب جديد</h2>
-      <p class="subtitle">انضم إلى نظام الطوابير الذكي</p>
+      <p class="subtitle">انضم إلى نظامنا الذكي</p>
 
       <form @submit.prevent="handleRegister">
         <div class="form-group">
@@ -105,6 +108,11 @@
           {{ loading ? "جاري إنشاء الحساب..." : "تسجيل الآن" }}
         </button>
 
+        <div class="footer-links">
+          <span>هل لديك حساب؟</span>
+          <router-link to="/login"> تسجيل الدخول </router-link>
+        </div>
+
         <p v-if="errorMsg" class="error-msg">{{ errorMsg }}</p>
       </form>
     </div>
@@ -194,89 +202,71 @@ export default {
 </script>
 
 <style scoped>
+@import "@/assets/auth-shared.css";
+
 .signup-page {
-  display: flex;
-  justify-content: center;
-  padding: 40px 20px;
-  direction: rtl;
-  font-family: "Arial", sans-serif;
+  align-items: flex-start;
 }
+
 .card {
-  background: white;
-  padding: 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 500px;
+  max-width: 520px;
+  margin-top: 8px;
 }
-h2 {
-  color: #2c3e50;
+
+h2, h3 {
+  color: #ede9fe;
   text-align: center;
-  margin-bottom: 5px;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+small{
+  color:#4b4a6a;
 }
 .subtitle {
   text-align: center;
-  color: #7f8c8d;
-  margin-bottom: 25px;
+  color: #4b4a6a;
+  font-size: 14px;
+  margin-bottom: 28px;
 }
-.form-group {
-  margin-bottom: 15px;
-  display: flex;
-  flex-direction: column;
-}
-label {
-  font-weight: bold;
-  margin-bottom: 5px;
-  color: #34495e;
-}
-input,
-select {
-  padding: 12px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
-  font-size: 16px;
-}
-.btn-submit {
-  background: #3498db;
-  color: white;
-  border: none;
-  padding: 15px;
-  border-radius: 8px;
-  width: 100%;
-  font-size: 18px;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: 0.3s;
-}
-.btn-submit:hover {
-  background: #2980b9;
-}
+
 .btn-submit:disabled {
-  background: #bdc3c7;
+  background: rgba(255,255,255,0.05);
+  color: #3d3560;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
+
 .btn-location {
-  background: #f39c12;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   color: white;
   border: none;
-  padding: 10px;
-  border-radius: 8px;
+  padding: 10px 18px;
+  border-radius: 10px;
   cursor: pointer;
-}
-.btn-location.success {
-  background: #27ae60;
-}
-.error-msg {
-  color: #e74c3c;
-  text-align: center;
-  margin-top: 15px;
+  font-size: 14px;
   font-weight: bold;
+  font-family: inherit;
+  transition: 0.25s;
+  box-shadow: 0 4px 16px rgba(16,185,129,0.35);
+  white-space: nowrap;
 }
+
+.btn-location:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(16,185,129,0.5);
+}
+
+.btn-location.success {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  box-shadow: 0 4px 16px rgba(5,150,105,0.4);
+}
+
 .fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.5s;
-}
+.fade-leave-active { transition: opacity 0.5s; }
+
 .fade-enter,
-.fade-leave-to {
-  opacity: 0;
-}
+.fade-leave-to { opacity: 0; }
 </style>

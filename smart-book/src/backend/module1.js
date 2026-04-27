@@ -1,11 +1,16 @@
-import { auth, db } from "./firebase-config"; 
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth"; 
-// أضفنا addDoc هنا لكي تعمل دالة التصنيفات
-import { doc, setDoc, getDoc, getDocs, collection, query, where, updateDoc, serverTimestamp, addDoc } from "firebase/firestore";
+import { auth, db } from "@/firebase-config"; 
+import { 
+    createUserWithEmailAndPassword, 
+    signInWithEmailAndPassword, 
+    signOut,
+    onAuthStateChanged 
+} from "firebase/auth"; 
+import { 
+    doc, setDoc, getDoc, getDocs, collection, query, where, 
+    updateDoc, serverTimestamp, addDoc 
+} from "firebase/firestore";
 
-/**
- * 1. سيناريو التسجيل (Registration Scenario)
- */
+
 export const registerUser = async (email, password, fullName, role, shopDetails = null) => {
     try {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -38,9 +43,7 @@ export const registerUser = async (email, password, fullName, role, shopDetails 
     }
 };
 
-/**
- * 2. سيناريو تسجيل الدخول (Login Scenario)
- */
+
 export const loginUser = async (email, password) => {
     try {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
@@ -68,9 +71,7 @@ export const loginUser = async (email, password) => {
     }
 };
 
-/**
- * 3. سيناريو الأدمن (Admin Approval Scenario)
- */
+
 export const getPendingShops = async () => {
     const q = query(collection(db, "SHOP"), where("status", "==", "Pending"));
     const snap = await getDocs(q);
@@ -85,9 +86,7 @@ export const adminReviewShop = async (shopId, newStatus, adminId) => {
     });
 };
 
-/**
- * 4. سيناريو إدارة التصنيفات (Category Management)
- */
+
 export const getCategories = async () => {
     try {
         const colRef = collection(db, "CATEGORY");
@@ -111,4 +110,33 @@ export const addNewCategory = async (categoryName, iconName = "default") => {
         console.error("Error adding category:", error);
         throw error;
     }
+};
+
+
+export const getApprovedShops = async () => {
+  const q = query(collection(db, "SHOP"), where("status", "==", "Approved"));
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+};
+
+
+export const getOwnerShop = async (ownerId) => {
+  const snap = await getDoc(doc(db, "SHOP", ownerId));
+  if (!snap.exists()) return null;
+  return { id: snap.id, ...snap.data() };
+};
+
+
+export const openShop = async (shopId) => {
+  await updateDoc(doc(db, "SHOP", shopId), { is_open: true });
+};
+
+
+export const logout = async () => {
+  await signOut(auth);
+};
+
+
+export const listenToAuth = (callback) => {
+  return onAuthStateChanged(auth, callback);
 };
